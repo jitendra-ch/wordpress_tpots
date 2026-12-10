@@ -41,6 +41,17 @@ function university_enqueue_assets() {
 		)
 	);
 
+	wp_enqueue_script(
+		'university-lead-form',
+		UNIVERSITY_URI . '/assets/js/lead-form.js',
+		array(),
+		university_asset_version( 'assets/js/lead-form.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
 	if ( is_front_page() ) {
 		wp_enqueue_script(
 			'university-slider',

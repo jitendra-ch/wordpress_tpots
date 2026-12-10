@@ -49,9 +49,15 @@ defined( 'ABSPATH' ) || exit;
 				)
 			);
 			?>
-			<a class="button button--yellow site-nav__apply" href="<?php echo esc_url( university_apply_url() ); ?>">
-				<?php echo esc_html( university_option( 'apply_label' ) ); ?>
-			</a>
+			<?php if ( university_option( 'apply_url' ) ) : ?>
+				<a class="button button--yellow site-nav__apply" href="<?php echo esc_url( university_option( 'apply_url' ) ); ?>">
+					<?php echo esc_html( university_option( 'apply_label' ) ); ?>
+				</a>
+			<?php else : ?>
+				<a class="button button--yellow site-nav__apply" href="#enquire" data-enquiry-open>
+					<?php echo esc_html( university_option( 'apply_label' ) ); ?>
+				</a>
+			<?php endif; ?>
 		</nav>
 	</div>
 

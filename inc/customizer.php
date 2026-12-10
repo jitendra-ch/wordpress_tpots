@@ -114,7 +114,7 @@ function university_customize_register( $wp_customize ) {
 	// Field list: key => array( section, type, label ).
 	$fields = array(
 		'apply_label'          => array( 'university_header', 'text', __( 'Apply button label', 'university-programs' ) ),
-		'apply_url'            => array( 'university_header', 'url', __( 'Apply button link (empty = programmes page)', 'university-programs' ) ),
+		'apply_url'            => array( 'university_header', 'url', __( 'Apply button link (empty = open the enquiry form)', 'university-programs' ) ),
 		'parent_site_label'    => array( 'university_header', 'text', __( 'Parent site label', 'university-programs' ) ),
 		'parent_site_url'      => array( 'university_header', 'url', __( 'Parent site link', 'university-programs' ) ),
 		'careers_title'        => array( 'university_careers', 'text', __( 'Title', 'university-programs' ) ),
