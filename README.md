@@ -305,25 +305,37 @@ Checked by hand in the browser:
 
 ## 9. Git workflow
 
-- Branches: `main → uat → dev → feature/*`.
-- Nothing was committed directly to `main`, `uat` or `dev`. All work was done in feature branches, with small commits in the `feat: / fix: / style: / build: / docs: / test: / chore:` format.
+Repository: <https://github.com/jitendra-ch/wordpress_tpots>
 
-| Branch | Content |
-|---|---|
-| `feature/task-understanding` | TASK-UNDERSTANDING.md |
-| `feature/theme-setup` | theme base, header, footer, fonts, Customizer |
-| `feature/cpt-setup` | CPT, taxonomy, meta, seeder |
-| `feature/routing` | rewrite rules, breadcrumbs, titles |
-| `feature/frontend` | Home, listing, card, detail page, lead popup |
-| `feature/admin-ui` | React admin panel |
-| `feature/interactivity` | filter, REST listing route |
-| `feature/tracking` | data-track helper, endpoint, log |
-| `feature/docs` | README, WXR export, tests, AI prompts |
-| `feature/schema` | JSON-LD, cached related programmes |
+- Branches: `main → uat → dev → feature/*`. `uat` was created from `main`, and `dev` from `uat`.
+- Nothing was committed directly to `main`, `uat` or `dev`. Every change reached them through a pull request.
+- Commits are small, in the `feat: / fix: / style: / build: / perf: / docs: / test: / chore:` format.
+- Each PR has a title and a description: what changed, how to test, and known limitations.
 
-- The feature branches were made one after another, each starting from the previous one.
-- The PRs are opened in the same order into `dev`. Each one is merged before the next is opened, so every PR only shows its own commits.
-- After all features are in `dev`, there is one PR `dev → uat` and then one PR `uat → main`.
+| Branch | Content | PR into `dev` |
+|---|---|---|
+| `feature/task-understanding` | TASK-UNDERSTANDING.md | [#1](https://github.com/jitendra-ch/wordpress_tpots/pull/1) |
+| `feature/theme-setup` | theme base, header, footer, fonts, Customizer | [#2](https://github.com/jitendra-ch/wordpress_tpots/pull/2) |
+| `feature/cpt-setup` | CPT, taxonomy, meta, seeder | [#3](https://github.com/jitendra-ch/wordpress_tpots/pull/3) |
+| `feature/routing` | rewrite rules, breadcrumbs, titles, card, listing | [#4](https://github.com/jitendra-ch/wordpress_tpots/pull/4) |
+| `feature/frontend` | detail page, lead popup, thank you | [#5](https://github.com/jitendra-ch/wordpress_tpots/pull/5) |
+| `feature/admin-ui` | React admin panel | [#6](https://github.com/jitendra-ch/wordpress_tpots/pull/6) |
+| `feature/interactivity` | filter, REST listing route | [#7](https://github.com/jitendra-ch/wordpress_tpots/pull/7) |
+| `feature/tracking` | data-track helper, endpoint, log | [#8](https://github.com/jitendra-ch/wordpress_tpots/pull/8) |
+| `feature/docs` | README, WXR export, tests, AI prompts | [#9](https://github.com/jitendra-ch/wordpress_tpots/pull/9) |
+| `feature/schema` | JSON-LD, cached related programmes | [#10](https://github.com/jitendra-ch/wordpress_tpots/pull/10) |
+| `feature/git-workflow-note` | this Git workflow note with PR links | [#11](https://github.com/jitendra-ch/wordpress_tpots/pull/11) |
+
+Then the code moved up through two more PRs:
+
+- `dev → uat`: [#12](https://github.com/jitendra-ch/wordpress_tpots/pull/12)
+- `uat → main`: [#13](https://github.com/jitendra-ch/wordpress_tpots/pull/13)
+
+How the branches were handled:
+
+- The feature branches were written one after another on my machine.
+- Before each PR, the branch was rebased onto the latest `dev`, so it starts from `dev` and the PR shows only its own commits.
+- The PRs were merged in order with merge commits, so `git log --first-parent dev` shows one merge per feature.
 
 ## 10. Plan vs Actual
 
@@ -332,7 +344,7 @@ Checked by hand in the browser:
 | `inc/template-tags.php`, `rest-programs.php`, `rest-track.php`, `class-track-logger.php` | `program-card.php`, `programme-listing.php`, `tracking.php` | Fewer, feature-named files were easier to follow. The tracking code is small enough for one file. |
 | One listing template | `archive-program.php` + `taxonomy-program-type.php`, both rendering one shared template part | Uses the normal template hierarchy, with no duplicated markup. |
 | Home page texts in templates | Customizer options with Figma defaults | Content can be changed without editing code. |
-| Merge each feature into `dev` before starting the next | Branches were stacked (each from the previous one), with PRs in order | The GitHub repository was set up after the coding started. |
+| Merge each feature into `dev` before starting the next | Branches were written one after another, then each was rebased onto `dev` and merged through its PR, in order | The GitHub repository was set up after the coding started. |
 | `/programmes/*` 404 on the local server | Fixed in Apache (`AllowOverride All`), and the routing also supports `index.php` permalinks | The local server ignored `.htaccess`. This took extra time. |
 | Bonus items "if time" | All five done: transient cache, JSON-LD, tests, seeder, log cleanup cron | The main tasks were finished first, then the bonus items were added in `feature/docs` and `feature/schema`. |
 | Filter state only in JS | Derived state also in PHP | Without it, the server HTML did not show the active filter and `aria-current`. |
