@@ -5,9 +5,9 @@
 	"description": "Build tools for the University Programs theme.",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
-		"build": "wp-scripts build src/admin/index.js --output-path=build/admin",
-		"start": "wp-scripts start src/admin/index.js --output-path=build/admin",
-		"lint:js": "wp-scripts lint-js src",
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js src webpack.config.js",
 		"lint:css": "wp-scripts lint-style \"src/**/*.scss\""
 	},
 	"devDependencies": {
