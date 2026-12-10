@@ -50,7 +50,7 @@ if ( ! $university_slides ) {
 				<div class="hero__content container">
 					<h2 class="hero__title"><?php echo esc_html( university_option( "hero_{$university_slide}_title" ) ); ?></h2>
 					<p class="hero__text">
-						<a href="<?php echo esc_url( $university_url ? $university_url : university_programmes_url() ); ?>">
+						<a href="<?php echo esc_url( $university_url ? $university_url : university_programmes_url() ); ?>" <?php echo program_track_attr( 'link', 'hero-slide-' . ( $university_index + 1 ), 'home-hero', 'componentLink' ); ?>>
 							<?php echo esc_html( university_option( "hero_{$university_slide}_text" ) ); ?>
 							<?php university_icon( 'arrow-right' ); ?>
 						</a>
@@ -61,11 +61,11 @@ if ( ! $university_slides ) {
 	</div>
 
 	<?php if ( count( $university_slides ) > 1 ) : ?>
-		<button class="hero__arrow hero__arrow--prev" type="button" data-slider-prev>
+		<button class="hero__arrow hero__arrow--prev" type="button" data-slider-prev <?php echo program_track_attr( 'button', 'slide-previous', 'home-hero', 'componentSlider' ); ?>>
 			<?php university_icon( 'chevron-left' ); ?>
 			<span class="screen-reader-text"><?php esc_html_e( 'Previous slide', 'university-programs' ); ?></span>
 		</button>
-		<button class="hero__arrow hero__arrow--next" type="button" data-slider-next>
+		<button class="hero__arrow hero__arrow--next" type="button" data-slider-next <?php echo program_track_attr( 'button', 'slide-next', 'home-hero', 'componentSlider' ); ?>>
 			<?php university_icon( 'chevron-right' ); ?>
 			<span class="screen-reader-text"><?php esc_html_e( 'Next slide', 'university-programs' ); ?></span>
 		</button>
@@ -77,6 +77,7 @@ if ( ! $university_slides ) {
 					type="button"
 					aria-current="<?php echo 0 === $university_index ? 'true' : 'false'; ?>"
 					data-slider-dot="<?php echo esc_attr( $university_index ); ?>"
+					<?php echo program_track_attr( 'button', 'slide-' . ( $university_index + 1 ), 'home-hero', 'componentSlider' ); ?>
 				>
 					<span class="screen-reader-text">
 						<?php

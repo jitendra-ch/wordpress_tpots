@@ -29,7 +29,7 @@ $university_button_url = university_option( 'careers_button_url' );
 				<?php university_paragraphs( university_option( 'careers_text' ) ); ?>
 
 				<?php if ( university_option( 'careers_button_label' ) ) : ?>
-					<a class="button button--yellow careers__button" href="<?php echo esc_url( $university_button_url ? $university_button_url : university_programmes_url() ); ?>">
+					<a class="button button--yellow careers__button" href="<?php echo esc_url( $university_button_url ? $university_button_url : university_programmes_url() ); ?>" <?php echo program_track_attr( 'link', 'careers-cta', 'home-careers', 'componentButton' ); ?>>
 						<?php echo esc_html( university_option( 'careers_button_label' ) ); ?>
 					</a>
 				<?php endif; ?>

@@ -26,7 +26,7 @@ $university_types = array(
 					<div class="type-card__body">
 						<h3 class="type-card__title"><?php echo esc_html( university_option( $university_key . '_title' ) ); ?></h3>
 						<p class="type-card__text"><?php echo esc_html( university_option( $university_key . '_text' ) ); ?></p>
-						<a class="type-card__link" href="<?php echo esc_url( university_programmes_url( $university_slug ) ); ?>">
+						<a class="type-card__link" href="<?php echo esc_url( university_programmes_url( $university_slug ) ); ?>" <?php echo program_track_attr( 'link', 'see-more-' . $university_slug, 'home-programmes', 'componentCard' ); ?>>
 							<?php esc_html_e( 'See More', 'university-programs' ); ?>
 							<span class="screen-reader-text"><?php echo esc_html( university_option( $university_key . '_title' ) ); ?></span>
 							<?php university_icon( 'arrow-right' ); ?>

@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="site-footer__main">
 		<div class="container site-footer__grid">
 			<div class="site-footer__about">
-				<a class="site-footer__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<a class="site-footer__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" <?php echo program_track_attr( 'link', 'logo', 'site-footer', 'componentLink' ); ?>>
 					<img src="<?php echo esc_url( UNIVERSITY_URI . '/assets/images/logo.png' ); ?>" width="153" height="64" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" loading="lazy">
 				</a>
 
@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
 				<?php if ( $university_phone ) : ?>
 					<p class="site-footer__phone">
 						<?php esc_html_e( 'Tel:', 'university-programs' ); ?>
-						<a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $university_phone ) ); ?>"><?php echo esc_html( $university_phone ); ?></a>
+						<a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $university_phone ) ); ?>" <?php echo program_track_attr( 'link', 'phone', 'site-footer', 'componentLink' ); ?>><?php echo esc_html( $university_phone ); ?></a>
 					</p>
 				<?php endif; ?>
 
@@ -50,7 +50,7 @@ defined( 'ABSPATH' ) || exit;
 					<ul class="social-links">
 						<?php foreach ( $university_social as $university_link ) : ?>
 							<li>
-								<a href="<?php echo esc_url( $university_link[2] ); ?>" target="_blank" rel="noopener noreferrer">
+								<a href="<?php echo esc_url( $university_link[2] ); ?>" target="_blank" rel="noopener noreferrer" <?php echo program_track_attr( 'link', 'social-' . $university_link[0], 'site-footer', 'componentSocial' ); ?>>
 									<?php university_icon( $university_link[0] ); ?>
 									<span class="screen-reader-text"><?php echo esc_html( $university_link[1] ); ?></span>
 								</a>
