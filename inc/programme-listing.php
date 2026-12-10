@@ -62,6 +62,43 @@ function university_program_ids_by_type( $term_id ) {
 }
 
 /**
+ * Program IDs of one type, cached per type (used by "Related Programmes").
+ *
+ * @param WP_Term $term Program type.
+ * @return int[]
+ */
+function university_cached_program_ids_by_type( $term ) {
+	$cache_key = 'university_program_ids_' . $term->slug;
+	$ids       = get_transient( $cache_key );
+
+	if ( ! is_array( $ids ) ) {
+		$ids = array_map( 'intval', university_program_ids_by_type( $term->term_id ) );
+		set_transient( $cache_key, $ids, DAY_IN_SECONDS );
+	}
+
+	return $ids;
+}
+
+/**
+ * Other programs of the same type as this one.
+ *
+ * @param int $post_id Program ID.
+ * @param int $count   How many to return.
+ * @return int[]
+ */
+function university_get_related_program_ids( $post_id, $count = 3 ) {
+	$type = university_get_program_type( $post_id );
+
+	if ( ! $type ) {
+		return array();
+	}
+
+	$ids = array_diff( university_cached_program_ids_by_type( $type ), array( (int) $post_id ) );
+
+	return array_slice( array_values( $ids ), 0, $count );
+}
+
+/**
  * Listing data: one group per program type ("All"), or a single group.
  *
  * Cached in a transient; the cache is cleared when programs or types change.
@@ -127,6 +164,7 @@ function university_clear_listing_cache() {
 	if ( ! is_wp_error( $slugs ) ) {
 		foreach ( $slugs as $slug ) {
 			delete_transient( 'university_programmes_' . $slug );
+			delete_transient( 'university_program_ids_' . $slug );
 		}
 	}
 }

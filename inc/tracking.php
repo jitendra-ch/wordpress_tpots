@@ -15,12 +15,12 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Largest request body the endpoint accepts, in bytes.
  */
-const UNIVERSITY_TRACK_MAX_BODY = 1024;
+define( 'UNIVERSITY_TRACK_MAX_BODY', 1024 );
 
 /**
  * Events per minute allowed from one visitor.
  */
-const UNIVERSITY_TRACK_RATE_LIMIT = 60;
+define( 'UNIVERSITY_TRACK_RATE_LIMIT', 60 );
 
 /**
  * Build the click payload as an array.

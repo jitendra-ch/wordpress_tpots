@@ -50,13 +50,14 @@ export function moveItem( list, from, to ) {
 }
 
 /**
- * Check the "2025-26" format. The second year must follow the first.
+ * Check the "2025-26" format (an en dash is accepted too). The second year
+ * must follow the first.
  *
  * @param {string} value Academic year.
  * @return {boolean} Valid or not.
  */
 export function isValidAcademicYear( value ) {
-	const match = /^(\d{4})-(\d{2})$/.exec( value );
+	const match = /^(\d{4})[-–](\d{2})$/.exec( value );
 
 	if ( ! match ) {
 		return false;
@@ -75,7 +76,7 @@ export function isValidAcademicYear( value ) {
  */
 export function toPayload( state ) {
 	return JSON.stringify( {
-		academic_year: state.academicYear.trim(),
+		academic_year: state.academicYear.trim().replace( '–', '-' ),
 		duration: state.duration.trim(),
 		sections: state.sections.map( ( section ) => ( {
 			title: section.title.trim(),

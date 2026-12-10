@@ -145,6 +145,7 @@ function university_save_program_panel( $post_id ) {
 	$errors = array();
 
 	$year = isset( $data['academic_year'] ) ? university_sanitize_short_text( $data['academic_year'] ) : '';
+	$year = str_replace( '–', '-', $year ); // Accept "2025–26" as typed from the hint.
 	if ( '' === $year || university_is_valid_academic_year( $year ) ) {
 		update_post_meta( $post_id, 'program_academic_year', $year );
 	} else {
