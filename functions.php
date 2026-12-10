@@ -15,3 +15,9 @@ require UNIVERSITY_DIR . '/inc/setup.php';
 require UNIVERSITY_DIR . '/inc/enqueue.php';
 require UNIVERSITY_DIR . '/inc/customizer.php';
 require UNIVERSITY_DIR . '/inc/template-functions.php';
+require UNIVERSITY_DIR . '/inc/post-types.php';
+require UNIVERSITY_DIR . '/inc/meta.php';
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require UNIVERSITY_DIR . '/inc/cli.php';
+}
