@@ -17,6 +17,9 @@ require UNIVERSITY_DIR . '/inc/customizer.php';
 require UNIVERSITY_DIR . '/inc/template-functions.php';
 require UNIVERSITY_DIR . '/inc/post-types.php';
 require UNIVERSITY_DIR . '/inc/meta.php';
+require UNIVERSITY_DIR . '/inc/routing.php';
+require UNIVERSITY_DIR . '/inc/breadcrumbs.php';
+require UNIVERSITY_DIR . '/inc/program-card.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require UNIVERSITY_DIR . '/inc/cli.php';
