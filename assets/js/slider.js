@@ -11,14 +11,15 @@
 	}
 
 	const slides = slider.querySelectorAll( '[data-slide]' );
-	const dots = slider.querySelectorAll( '[data-slider-dot]' );
-	const delay = 6000;
-	let current = 0;
-	let timer = null;
 
 	if ( slides.length < 2 ) {
 		return;
 	}
+
+	const dots = slider.querySelectorAll( '[data-slider-dot]' );
+	const delay = 6000;
+	let current = 0;
+	let timer = null;
 
 	function show( index ) {
 		current = ( index + slides.length ) % slides.length;
@@ -43,7 +44,9 @@
 	}
 
 	function start() {
-		const reduceMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		const reduceMotion = window.matchMedia(
+			'(prefers-reduced-motion: reduce)'
+		).matches;
 
 		if ( ! reduceMotion && ! timer ) {
 			timer = window.setInterval( function () {
@@ -52,13 +55,17 @@
 		}
 	}
 
-	slider.querySelector( '[data-slider-prev]' ).addEventListener( 'click', function () {
-		show( current - 1 );
-	} );
+	slider
+		.querySelector( '[data-slider-prev]' )
+		.addEventListener( 'click', function () {
+			show( current - 1 );
+		} );
 
-	slider.querySelector( '[data-slider-next]' ).addEventListener( 'click', function () {
-		show( current + 1 );
-	} );
+	slider
+		.querySelector( '[data-slider-next]' )
+		.addEventListener( 'click', function () {
+			show( current + 1 );
+		} );
 
 	dots.forEach( function ( dot ) {
 		dot.addEventListener( 'click', function () {

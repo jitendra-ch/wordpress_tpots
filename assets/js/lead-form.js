@@ -95,9 +95,13 @@
 	function open( trigger ) {
 		resetForm();
 
-		const programmeId = trigger ? trigger.getAttribute( 'data-programme' ) : '';
+		const programmeId = trigger
+			? trigger.getAttribute( 'data-programme' )
+			: '';
 		if ( programmeId ) {
-			const option = programme.querySelector( 'option[value="' + programmeId + '"]' );
+			const option = programme.querySelector(
+				'option[value="' + programmeId + '"]'
+			);
 			if ( option ) {
 				level.value = option.parentElement.getAttribute( 'data-level' );
 				filterGroups( programme, 'data-level', level.value );
@@ -121,7 +125,9 @@
 		}
 	} );
 
-	modal.querySelector( '[data-lead-close]' ).addEventListener( 'click', close );
+	modal
+		.querySelector( '[data-lead-close]' )
+		.addEventListener( 'click', close );
 
 	// Close when the backdrop (outside the dialog box) is clicked.
 	modal.addEventListener( 'click', function ( event ) {
@@ -139,7 +145,10 @@
 	} );
 
 	form.addEventListener( 'change', function ( event ) {
-		if ( event.target.hasAttribute( 'aria-invalid' ) && event.target.value ) {
+		if (
+			event.target.hasAttribute( 'aria-invalid' ) &&
+			event.target.value
+		) {
 			setFieldError( event.target, '' );
 		}
 	} );
@@ -150,7 +159,10 @@
 
 		let firstInvalid = null;
 		form.querySelectorAll( '[required]' ).forEach( function ( field ) {
-			const empty = ! field.value.trim() || ( field.type === 'tel' && field.value.replace( /\D/g, '' ).length < 10 );
+			const empty =
+				! field.value.trim() ||
+				( field.type === 'tel' &&
+					field.value.replace( /\D/g, '' ).length < 10 );
 			setFieldError( field, empty ? form.dataset.msgRequired : '' );
 			if ( empty && ! firstInvalid ) {
 				firstInvalid = field;
