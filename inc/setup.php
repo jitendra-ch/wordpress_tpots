@@ -43,3 +43,8 @@ function university_setup() {
 	add_image_size( 'university-hero', 1728, 589, true );
 }
 add_action( 'after_setup_theme', 'university_setup' );
+
+// Use the classic editor for posts and widgets. Program fields are edited in the custom React panel.
+add_filter( 'use_block_editor_for_post', '__return_false', 10 );
+add_filter( 'use_widgets_block_editor', '__return_false' );
+
