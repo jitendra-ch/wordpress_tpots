@@ -20,6 +20,7 @@ require UNIVERSITY_DIR . '/inc/meta.php';
 require UNIVERSITY_DIR . '/inc/routing.php';
 require UNIVERSITY_DIR . '/inc/breadcrumbs.php';
 require UNIVERSITY_DIR . '/inc/program-card.php';
+require UNIVERSITY_DIR . '/inc/programme-listing.php';
 require UNIVERSITY_DIR . '/inc/lead-form.php';
 require UNIVERSITY_DIR . '/inc/admin-panel.php';
 
