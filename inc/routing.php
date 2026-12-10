@@ -16,6 +16,20 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * URL base for programme pages, e.g. "programmes/".
+ *
+ * Includes the "index.php/" prefix when the site uses PATHINFO permalinks
+ * (servers without mod_rewrite), the same way core builds post type URLs.
+ *
+ * @return string
+ */
+function university_programmes_base() {
+	global $wp_rewrite;
+
+	return $wp_rewrite->root . 'programmes/';
+}
+
+/**
  * Add rewrite rules for program type archives.
  */
 function university_add_program_rewrite_rules() {
@@ -31,15 +45,16 @@ function university_add_program_rewrite_rules() {
 		return;
 	}
 
+	$base    = university_programmes_base();
 	$pattern = implode( '|', array_map( 'preg_quote', $slugs ) );
 
 	add_rewrite_rule(
-		'^programmes/(' . $pattern . ')/page/([0-9]{1,})/?$',
+		'^' . $base . '(' . $pattern . ')/page/([0-9]{1,})/?$',
 		'index.php?program-type=$matches[1]&paged=$matches[2]',
 		'top'
 	);
 	add_rewrite_rule(
-		'^programmes/(' . $pattern . ')/?$',
+		'^' . $base . '(' . $pattern . ')/?$',
 		'index.php?program-type=$matches[1]',
 		'top'
 	);
@@ -59,7 +74,7 @@ function university_program_type_link( $url, $term, $taxonomy ) {
 		return $url;
 	}
 
-	return home_url( user_trailingslashit( 'programmes/' . $term->slug ) );
+	return home_url( user_trailingslashit( university_programmes_base() . $term->slug ) );
 }
 add_filter( 'term_link', 'university_program_type_link', 10, 3 );
 
