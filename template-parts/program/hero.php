@@ -13,12 +13,21 @@ $university_cta  = university_option( 'apply_url' );
 ?>
 <header class="program-hero">
 	<div class="container">
-		<?php get_template_part( 'template-parts/breadcrumbs', null, array( 'variant' => 'light' ) ); ?>
+		<?php
+		get_template_part(
+			'template-parts/breadcrumbs',
+			null,
+			array(
+				'variant'       => 'light',
+				'track_section' => 'programme-overview',
+			)
+		);
+		?>
 
 		<div class="program-hero__grid">
 			<div class="program-hero__content">
 				<?php if ( $university_type ) : ?>
-					<a class="program-hero__type" href="<?php echo esc_url( get_term_link( $university_type ) ); ?>">
+					<a class="program-hero__type" href="<?php echo esc_url( get_term_link( $university_type ) ); ?>" <?php echo program_track_attr( 'link', 'programme-type-' . $university_type->slug, 'programme-overview', 'componentLink' ); ?>>
 						<?php echo esc_html( $university_type->name ); ?>
 					</a>
 				<?php endif; ?>
@@ -42,15 +51,15 @@ $university_cta  = university_option( 'apply_url' );
 
 				<div class="program-hero__actions">
 					<?php if ( $university_cta ) : ?>
-						<a class="button button--yellow" href="<?php echo esc_url( $university_cta ); ?>">
+						<a class="button button--yellow" href="<?php echo esc_url( $university_cta ); ?>" <?php echo program_track_attr( 'link', 'apply-now', 'programme-overview', 'componentLink' ); ?>>
 							<?php esc_html_e( 'Apply now', 'university-programs' ); ?>
 						</a>
 					<?php else : ?>
-						<a class="button button--yellow" href="#enquire" data-enquiry-open data-programme="<?php the_ID(); ?>">
+						<a class="button button--yellow" href="#enquire" data-enquiry-open data-programme="<?php the_ID(); ?>" <?php echo program_track_attr( 'link', 'apply-now', 'programme-overview', 'componentLink' ); ?>>
 							<?php esc_html_e( 'Apply now', 'university-programs' ); ?>
 						</a>
 					<?php endif; ?>
-					<button class="button button--outline" type="button" data-enquiry-open data-programme="<?php the_ID(); ?>">
+					<button class="button button--outline" type="button" data-enquiry-open data-programme="<?php the_ID(); ?>" <?php echo program_track_attr( 'button', 'open-enquiry-form', 'programme-overview', 'componentButton' ); ?>>
 						<?php esc_html_e( 'Enquire now', 'university-programs' ); ?>
 					</button>
 				</div>

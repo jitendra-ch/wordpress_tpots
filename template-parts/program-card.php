@@ -5,6 +5,7 @@
  * Args:
  * - post_id (int)        Program to show.
  * - heading_level (int)  2-6, default 3.
+ * - track_section (str)  sectionName for click tracking, default programme-listing.
  * - interactive (bool)   Output Interactivity API bindings instead of values.
  *                        Used inside the data-wp-each template of the listing,
  *                        where each card reads "context.program".
@@ -33,7 +34,7 @@ if ( ! empty( $args['interactive'] ) ) :
 
 		<div class="program-card__body">
 			<h<?php echo esc_attr( $university_level ); ?> class="program-card__title">
-				<a class="program-card__link" data-wp-bind--href="context.program.link" data-wp-text="context.program.title"></a>
+				<a class="program-card__link" data-wp-bind--href="context.program.link" data-wp-bind--data-track="context.program.track" data-wp-text="context.program.title"></a>
 			</h<?php echo esc_attr( $university_level ); ?>>
 
 			<dl class="program-card__meta">
@@ -55,6 +56,7 @@ endif;
 $university_post_id = isset( $args['post_id'] ) ? absint( $args['post_id'] ) : get_the_ID();
 $university_meta    = university_get_program_meta( $university_post_id );
 $university_title   = get_the_title( $university_post_id );
+$university_section = isset( $args['track_section'] ) ? $args['track_section'] : 'programme-listing';
 ?>
 <article class="program-card">
 	<div class="program-card__media">
@@ -74,7 +76,7 @@ $university_title   = get_the_title( $university_post_id );
 
 	<div class="program-card__body">
 		<h<?php echo esc_attr( $university_level ); ?> class="program-card__title">
-			<a class="program-card__link" href="<?php echo esc_url( get_permalink( $university_post_id ) ); ?>">
+			<a class="program-card__link" href="<?php echo esc_url( get_permalink( $university_post_id ) ); ?>" <?php echo program_track_attr( 'link', get_post_field( 'post_name', $university_post_id ), $university_section, 'componentCard' ); ?>>
 				<?php echo esc_html( $university_title ); ?>
 			</a>
 		</h<?php echo esc_attr( $university_level ); ?>>

@@ -11,7 +11,7 @@ $university_sections = university_get_program_meta( get_the_ID() )['sections'];
 ?>
 <div class="program-body">
 	<div class="container">
-		<a class="back-link" href="<?php echo esc_url( get_post_type_archive_link( 'program' ) ); ?>">
+		<a class="back-link" href="<?php echo esc_url( get_post_type_archive_link( 'program' ) ); ?>" <?php echo program_track_attr( 'link', 'back-to-programmes', 'programme-overview', 'componentLink' ); ?>>
 			<?php university_icon( 'arrow-left' ); ?>
 			<?php esc_html_e( 'Back to programmes', 'university-programs' ); ?>
 		</a>

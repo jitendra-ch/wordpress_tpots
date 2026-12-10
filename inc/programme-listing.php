@@ -28,6 +28,7 @@ function university_program_card_data( $post_id ) {
 		'alt'      => html_entity_decode( $title, ENT_QUOTES, get_bloginfo( 'charset' ) ),
 		'year'     => $meta['academic_year'],
 		'duration' => $meta['duration'],
+		'track'    => wp_json_encode( program_track_payload( 'link', get_post_field( 'post_name', $post_id ), 'programme-listing', 'componentCard' ) ),
 	);
 }
 
