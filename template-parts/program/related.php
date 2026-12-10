@@ -1,37 +1,14 @@
 <?php
 /**
- * Program detail: other programs of the same type.
+ * Program detail: other programs of the same type (cached list, see
+ * university_get_related_program_ids()).
  *
  * @package University_Programs
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$university_type = university_get_program_type( get_the_ID() );
-
-if ( ! $university_type ) {
-	return;
-}
-
-$university_related = get_posts(
-	array(
-		'post_type'      => 'program',
-		'posts_per_page' => 3,
-		'post__not_in'   => array( get_the_ID() ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Excludes one post on a small list.
-		'fields'         => 'ids',
-		'orderby'        => array(
-			'menu_order' => 'ASC',
-			'title'      => 'ASC',
-		),
-		'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Needed to find programs of the same type.
-			array(
-				'taxonomy' => 'program-type',
-				'field'    => 'term_id',
-				'terms'    => $university_type->term_id,
-			),
-		),
-	)
-);
+$university_related = university_get_related_program_ids( get_the_ID() );
 
 if ( ! $university_related ) {
 	return;
