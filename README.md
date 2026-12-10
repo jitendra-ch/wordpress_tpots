@@ -81,6 +81,7 @@ university-programs/
 │   ├── program-card.php         university_program_card() / university_program_grid()
 │   ├── programme-listing.php    listing data, REST GET route, Interactivity state
 │   ├── tracking.php             program_track_attr(), REST POST route, log writer, cron
+│   ├── schema.php               JSON-LD (Course + BreadcrumbList) on program pages
 │   ├── lead-form.php            enquiry popup handler (private "program_lead" post type)
 │   └── cli.php                  wp programs seed
 ├── template-parts/
@@ -154,11 +155,20 @@ university-programs/
 
 **Click tracking:** see section 6.
 
-**Bonus**
-- Transient cache for the listing data (cleared when programs or types change).
-- WP-CLI seeder.
-- Log cleanup with WP-Cron.
-- Tests for the tracking endpoint.
+**Bonus** (all five optional items are done)
+- **Caching:** transients for the listing data and for the per-type program list used by "Related Programmes". Both are cleared when a program or type is saved, deleted or trashed.
+- **JSON-LD:** schema markup on every program page, see below.
+- **Tests:** tests for the tracking helper and endpoint (section 7).
+- **Seeder:** the WP-CLI seeder `wp programs seed`.
+- **Log cleanup:** daily log files, with a WP-Cron cleanup of logs older than 30 days.
+
+**JSON-LD** (`inc/schema.php`)
+- Program pages print one `<script type="application/ld+json">` with an `@graph`:
+  - **Course:** name, description, URL, image, `educationalLevel` (program type), `timeToComplete` (duration turned into ISO 8601, e.g. "4 Years" → `P4Y`), `provider` (CollegeOrUniversity), and `hasCourseInstance` (onsite, academic year in its name).
+  - **BreadcrumbList:** the same breadcrumbs the page shows.
+- It is encoded with `JSON_HEX_TAG`, so text from the editor cannot close the script tag.
+- The filter `university_program_schema` can change the Course data.
+- Check it with Google's Rich Results Test or validator.schema.org.
 
 ## 6. Click tracking
 
@@ -309,6 +319,7 @@ Checked by hand in the browser:
 | `feature/interactivity` | filter, REST listing route |
 | `feature/tracking` | data-track helper, endpoint, log |
 | `feature/docs` | README, WXR export, tests, AI prompts |
+| `feature/schema` | JSON-LD, cached related programmes |
 
 - The feature branches were made one after another, each starting from the previous one.
 - The PRs are opened in the same order into `dev`. Each one is merged before the next is opened, so every PR only shows its own commits.
@@ -323,7 +334,7 @@ Checked by hand in the browser:
 | Home page texts in templates | Customizer options with Figma defaults | Content can be changed without editing code. |
 | Merge each feature into `dev` before starting the next | Branches were stacked (each from the previous one), with PRs in order | The GitHub repository was set up after the coding started. |
 | `/programmes/*` 404 on the local server | Fixed in Apache (`AllowOverride All`), and the routing also supports `index.php` permalinks | The local server ignored `.htaccess`. This took extra time. |
-| Bonus items "if time" | Done: transient cache, seeder, log cleanup cron, tests. Not done: JSON-LD | Ran out of time for JSON-LD. |
+| Bonus items "if time" | All five done: transient cache, JSON-LD, tests, seeder, log cleanup cron | The main tasks were finished first, then the bonus items were added in `feature/docs` and `feature/schema`. |
 | Filter state only in JS | Derived state also in PHP | Without it, the server HTML did not show the active filter and `aria-current`. |
 
 ## 11. Known limitations
