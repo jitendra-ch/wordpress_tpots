@@ -13,7 +13,7 @@ if ( count( $university_crumbs ) < 2 ) {
 	return;
 }
 ?>
-<nav class="breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'university-programs' ); ?>">
+<nav class="breadcrumbs<?php echo ( isset( $args['variant'] ) && 'light' === $args['variant'] ) ? ' breadcrumbs--light' : ''; ?>" aria-label="<?php esc_attr_e( 'Breadcrumb', 'university-programs' ); ?>">
 	<ol>
 		<?php foreach ( $university_crumbs as $university_crumb ) : ?>
 			<li>

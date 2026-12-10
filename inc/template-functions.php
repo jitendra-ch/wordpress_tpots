@@ -59,17 +59,6 @@ function university_paragraphs( $text ) {
 }
 
 /**
- * Link for the header "Apply Now" button.
- *
- * @return string
- */
-function university_apply_url() {
-	$url = university_option( 'apply_url' );
-
-	return $url ? $url : university_programmes_url();
-}
-
-/**
  * URL of the programmes listing page.
  *
  * @param string $type Optional program type slug, e.g. "undergraduate".
@@ -99,6 +88,7 @@ function university_programmes_url( $type = '' ) {
 function university_icon( $name, $class = '' ) {
 	$icons = array(
 		'arrow-right'   => '<path d="M3 12h17m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+		'arrow-left'    => '<path d="M21 12H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
 		'chevron-left'  => '<path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
 		'chevron-right' => '<path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
 		'menu'          => '<path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
