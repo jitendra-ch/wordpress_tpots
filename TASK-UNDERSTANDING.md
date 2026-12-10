@@ -1,109 +1,125 @@
-# Task Understanding – WordPress Practical Test
+# Task Understanding
 
 ## 1. Summary
 
-I will build a **classic WordPress theme** (`university-programs`) that recreates the University Website Figma design (Home page, Related Programs screen, Lead Form popup, Thank You alert) and adds a self-contained **Programs module**. The module registers a `program` post type (rewrite slug `programmes`) with a hierarchical `program-type` taxonomy (Undergraduate / Postgraduate). Programs have three meta fields (Academic Year, Duration, and a repeater of Content Sections), edited through a custom-styled React panel built with `@wordpress/scripts`. Custom rewrite rules serve `/programmes`, `/programmes/{type}` and `/programmes/{program}` without collisions. A reusable program card and a detail page render the content. A filter bar built with the Interactivity API filters cards without a reload. Every clickable element carries a `data-track` JSON payload that is sent to a validated REST endpoint and written to a daily JSON Lines log file.
+I will make a classic WordPress theme for the university website from the Figma design. It will have the Home page, the programme listing page, the "Register your interest" popup and the thank you message.
 
-## 2. Task breakdown (in order, 8 h budget)
+Inside the same theme I will build a Programs module. It has a "Programs" post type and a "Program Type" category (Undergraduate / Postgraduate). Each program has Academic Year, Duration and repeatable content sections, which are edited from a custom admin panel made in React.
 
-| # | Work item | Branch | Estimate |
-|---|-----------|--------|----------|
-| 1 | Read brief, Task Understanding doc + video, repo and branches | `feature/task-understanding` | 0:30 |
-| 2 | Theme base: header/footer, enqueue, design tokens from Figma | `feature/theme-setup` | 0:30 |
-| 3 | CPT, taxonomy, terms, `register_post_meta()`, sample-data seeder (WP-CLI) | `feature/cpt-setup` | 0:45 |
-| 4 | React admin panel: fields, repeater (add/remove/reorder/collapse), MediaUpload, nonce + capability save | `feature/admin-ui` | 1:00 |
-| 5 | Rewrite rules, template routing, breadcrumbs, document titles | `feature/routing` | 0:45 |
-| 6 | Home page + Related Programs screen from Figma, program card, detail page, Lead popup, Thank You alert | `feature/frontend` | 2:15 |
-| 7 | Interactivity API filter bar + REST listing endpoint, loading/empty states | `feature/interactivity` | 0:45 |
-| 8 | Tracking helper, delegated click listener, REST `/track` route, logger | `feature/tracking` | 0:45 |
-| 9 | README, WXR export, log samples, PRs dev → uat → main | `feature/docs` | 0:45 |
+The site will have clean URLs like `/programmes`, `/programmes/undergraduate` and `/programmes/{program-name}`. The listing page will have a filter (All / Undergraduate / Postgraduate) that works without reloading the page.
+
+Every important link and button will send a click event to the server, and the server will save it in a log file.
+
+## 2. What I saw in the Figma design
+
+- **Header:** logo, menu (Study, Admission, About Us, Alumni, Contact Us), yellow "Apply Now" button and a "University of Aberdeen UK" link.
+- **Home page:**
+  - A hero slider with 3 slides, left/right arrows and dots. The text turns green on hover.
+  - A "Careers and Employability" section with an image, text and a "See More" button.
+  - An "Our Programmes" section with two cards (Undergraduate and Postgraduate), each with a "See More" link.
+- **Programme listing page:** a dark banner with the heading (for example "Undergraduate Programmes"), one intro line, then the program cards in a grid.
+- **Register your interest popup:** these fields, all required:
+  - Enquiring as, Level of interest, Programme of interest
+  - First name, Last name
+  - Country, City
+  - Phone (+91), Email
+  - A consent text and a Submit button
+- **Thank you:** a green success message shown inside the same popup.
+- **Footer:** address, phone, links, social icons, and a bottom bar with Privacy / Accessibility / Cookies.
+
+## 3. Work plan and time
+
+| # | Work | Branch | Time |
+|---|------|--------|------|
+| 1 | Read the task, write this document, set up Git branches | feature/task-understanding | 0:30 |
+| 2 | Theme base: header, footer, fonts, colours | feature/theme-setup | 0:30 |
+| 3 | Programs post type, Program Type, fields, 10 sample programs | feature/cpt-setup | 0:45 |
+| 4 | React admin panel for the fields (repeater with add, remove, move up/down, open/close, image) | feature/admin-ui | 1:00 |
+| 5 | URLs, breadcrumbs and page titles | feature/routing | 0:45 |
+| 6 | Home page, listing page, program card, detail page, popup and thank you | feature/frontend | 2:15 |
+| 7 | Filter bar without page reload (Interactivity API) | feature/interactivity | 0:45 |
+| 8 | Click tracking and log file | feature/tracking | 0:45 |
+| 9 | README, data export, log samples, final PRs | feature/docs | 0:45 |
 | | **Total** | | **8:00** |
 
-Each feature branch is created from the latest `dev` and merged back into `dev` through a PR before the next one starts.
+I will finish one branch, merge it into `dev` with a PR, and then start the next branch from `dev`.
 
-## 3. Architecture
+## 4. Folder structure
 
-Everything lives in the theme. The brief allows no third-party plugins and no custom plugins, so the module is split into small, single-purpose files under `inc/` and loaded from `functions.php`.
+All code stays in the theme, because the task does not allow any plugins.
 
 ```
 university-programs/
-├── style.css                 Theme header
-├── functions.php             Loads inc/ files only
-├── header.php / footer.php / index.php / front-page.php / page.php / 404.php
-├── archive-program.php       /programmes and /programmes/{type}
-├── single-program.php        /programmes/{program}
-├── inc/
-│   ├── setup.php             Theme supports, menus, image sizes, assets
-│   ├── post-types.php        program CPT + program-type taxonomy + default terms
-│   ├── meta.php              register_post_meta() + sanitize callbacks
-│   ├── admin-panel.php       Meta box mount point, React assets, nonce/cap save
-│   ├── routing.php           Rewrite rules, slug-conflict guard, titles
-│   ├── breadcrumbs.php       Context-aware breadcrumbs
-│   ├── template-tags.php     university_program_card() and other helpers
-│   ├── rest-programs.php     GET programs/v1/programs (filter bar)
-│   ├── tracking.php          program_track_attr() helper
-│   ├── rest-track.php        POST programs/v1/track + validation
-│   ├── class-track-logger.php  JSONL writer (LOCK_EX, daily files, filterable path)
-│   ├── lead-form.php         Lead popup submit handler
-│   ├── cron.php              Cleanup of logs older than 30 days
-│   └── cli.php               `wp programs seed` sample-data command
-├── template-parts/
-│   ├── program-card.php      The single reusable card
+├── style.css, functions.php
+├── header.php, footer.php, index.php, front-page.php, page.php, 404.php
+├── archive-program.php      listing pages (/programmes, /programmes/undergraduate ...)
+├── single-program.php       program detail page
+├── inc/                     PHP code, one file per feature
+│   ├── setup.php            theme support, menus, CSS/JS loading
+│   ├── post-types.php       Programs + Program Type
+│   ├── meta.php             custom fields
+│   ├── admin-panel.php      React admin panel and saving
+│   ├── routing.php          custom URLs
 │   ├── breadcrumbs.php
-│   ├── filter-bar.php
-│   ├── lead-modal.php / thank-you.php
-│   └── home/*.php            Home page sections from Figma
-├── src/
-│   ├── admin/                React panel (components, SCSS)
-│   ├── frontend/             view.js (Interactivity store), track.js, SCSS
-├── build/                    Compiled assets (committed, stated in README)
-├── assets/images, assets/fonts
-├── package.json, .gitignore, README.md, TASK-UNDERSTANDING.md
+│   ├── template-tags.php    program card helper
+│   ├── rest-programs.php    API for the filter
+│   ├── tracking.php         data-track helper
+│   ├── rest-track.php       API that receives clicks
+│   ├── class-track-logger.php  writes the log file
+│   ├── lead-form.php        popup form submit
+│   └── cli.php              command to add the sample programs
+├── template-parts/          program card, breadcrumbs, filter bar, popup, home sections
+├── src/                     React admin code, frontend JS, styles
+├── build/                   compiled files
+└── assets/                  images, fonts, icons
 ```
 
-**Why a classic theme:** PHP templates give direct control over rewrite-based routing, `get_template_part()` with arguments for the reusable card, and escaping at output time. The Interactivity API works in classic themes through `wp_enqueue_script_module()` and server-rendered `data-wp-*` directives.
+I chose a **classic theme** because PHP templates make it easier to control custom URLs and to reuse the program card with `get_template_part()`. The Interactivity API also works in a classic theme.
 
-## 4. Technical approach
+## 5. How I will build it
 
-**(a) How I will build it**
-- CPT `program` with `rewrite => ['slug' => 'programmes', 'with_front' => false]`, `has_archive => 'programmes'`, `show_in_rest => true`. Taxonomy `program-type` is hierarchical. Its term URLs are served by custom rules.
-- Routing: one rewrite rule per `program-type` term (`^programmes/(undergraduate|postgraduate)/?$`) is added at the top, so term URLs win over the single-program rule. A `wp_unique_post_slug` filter stops a program from taking a term's slug, and the rules are regenerated when terms change. Rewrites are flushed on `after_switch_theme` (the theme equivalent of plugin activation).
-- Meta: `register_post_meta()` with `show_in_rest`, a typed schema (array of objects for sections) and `sanitize_callback`. The React panel (`@wordpress/element` + `@wordpress/components`, custom CSS) is mounted in a meta box. It writes JSON into a hidden field, and the save is checked with a nonce, `current_user_can( 'edit_post' )`, autosave/revision guards and per-field sanitising.
-- Card: `get_template_part( 'template-parts/program-card', null, [ 'post_id' => $id ] )` wrapped in `university_program_card( $post_id )`, so it can be used on any page. CSS grid gives 3 / 2 / 1 columns.
+**a) Main build**
+- The Programs post type uses the URL `programmes`. Program Type is a parent/child category with the terms Undergraduate and Postgraduate.
+- I will add my own URL rules for `/programmes/undergraduate` and `/programmes/postgraduate` so that they do not clash with program pages. A program will not be allowed to use the same slug as a program type. The URL rules are refreshed when the theme is activated.
+- The fields are registered with `register_post_meta()` and `show_in_rest`. The admin panel is built in React with `@wordpress/scripts`, and the image is picked from the media library. On save I check the nonce and the user permission, and I clean every value.
+- The program card is one template part that can be used on any page by passing a `post_id`. It shows the image, title, academic year and duration in a 3 / 2 / 1 column grid.
 
-**(b) Data tracking**
-- `program_track_attr( $event, $label, $section, $component )` builds the payload array and returns `esc_attr( wp_json_encode( ... ) )`. All templates use only this helper.
-- A small vanilla ES module puts one delegated `click` listener on `document`. On click it finds `closest('[data-track]')`, runs `JSON.parse` in a `try/catch`, and sends the payload with `navigator.sendBeacon()` (falling back to `fetch` with `keepalive`). It never calls `preventDefault`, so navigation is never blocked. Delegation means cards that the filter re-renders are tracked without re-binding.
-- `POST /wp-json/programs/v1/track`: `permission_callback => '__return_true'` (anonymous visitors must be tracked). The route is protected by a body-size limit (413), a strict whitelist schema (400 for malformed data, unknown keys dropped), slug sanitising and a light per-IP-hash transient rate limit (429). The logger appends one JSON line with `timestamp` and `page_url` (path only, no query string, IP, cookies or email) using `LOCK_EX`. It writes to `wp-content/uploads/logs/` (created on demand with `.htaccess` deny + `index.php`), the path can be changed through `apply_filters( 'programs_track_log_path', ... )`, and write failures fail gracefully.
+**b) Click tracking**
+- One PHP helper, `program_track_attr()`, creates the `data-track` value. All templates use this helper.
+- One click listener on the page reads `data-track` and sends it with `navigator.sendBeacon()`. Wrong JSON is ignored, and links open normally without any delay. Because there is only one listener, it also works for cards that the filter loads later.
+- The REST route `POST /wp-json/programs/v1/track` accepts only valid data and rejects big or wrong requests. Each click is saved as one JSON line in `wp-content/uploads/logs/`, and that folder is blocked from public access. No IP, email or cookies are saved.
 
-**(c) Interactivity API**
-- The filter bar on `/programmes` is a `data-wp-interactive="university/programs"` region. Each item is a real `<a href="/programmes/undergraduate">` link, so it still works without JS. `data-wp-on--click` calls a store action that prevents the default, calls `history.pushState`, sets `state.isLoading`, fetches cards from `GET programs/v1/programs?type=...` (bonus: REST instead of pre-rendering everything) and renders them. `data-wp-bind--aria-current`, `data-wp-class--is-active` and `data-wp-bind--hidden` drive the active filter, the loading skeleton and the empty state. A `popstate` handler keeps Back/Forward working.
+**c) Interactivity API**
+- The filter bar has normal links, so it still works without JavaScript. With JavaScript, clicking a filter loads the cards from a REST API, updates the URL and shows a loading state. If there are no programs, it shows an empty message. The browser back button also works.
 
-## 5. Assumptions
+## 6. Assumptions
 
-1. **Log file name:** the brief asks for daily files (`tracking-2026-10-01.log`) and also for `uploads/logs/data-track.log`. I will write daily files named `data-track-YYYY-MM-DD.log` in `wp-content/uploads/logs/`, which satisfies both.
-2. **"No custom plugins":** all module code goes in the theme. "Flush rewrites on activation" therefore means theme activation (`after_switch_theme`).
-3. **Responsive:** Figma shows desktop. I will match desktop pixel-closely and use sensible tablet/mobile layouts.
-4. **Related programs screen = `/programmes` listing** (and the type archives). The detail page will also show a "Related programs" block of the same type.
-5. **Lead form:** submissions are validated (nonce + sanitise) and stored as a private, non-public `program_lead` post type so nothing is lost. Then the Thank You alert is shown. No email delivery.
-6. **Apply now:** points to a URL taken from the program if one is set, otherwise it opens the lead form. No hardcoded URLs.
-7. **Images:** placeholder images for the 10 seeded programs are bundled in the theme and imported by the seeder.
-8. **`build/` is committed** so reviewers can activate the theme without Node. This is stated in the README.
+1. **Log file name:** the task mentions both daily log files and `data-track.log`. I will use daily files named `data-track-YYYY-MM-DD.log` inside `uploads/logs/`.
+2. **No plugins:** because of this rule, everything is inside the theme, and "on activation" means theme activation.
+3. **Card content:** the Figma card shows a short description, but the task says the card shows only image, title, academic year and duration. I will follow the task document and keep the Figma style.
+4. **Home page cards:** the two cards in "Our Programmes" will open `/programmes/undergraduate` and `/programmes/postgraduate`.
+5. **Lead form:**
+   - The form will be saved in the admin as a private entry, and then the thank you message will be shown.
+   - "Programme of interest" will list programs from the selected level.
+6. **Mobile:** Figma has only the desktop design, so I will create the tablet and mobile layouts myself.
+7. **Hero slider:** I will make it with plain JavaScript, without jQuery or any library.
 
-## 6. Questions
+## 7. Questions
 
-1. Which log file name do you want: one `data-track.log` or daily `data-track-YYYY-MM-DD.log`? (Assumption 1 is used until you reply.)
-2. Should lead-form submissions be stored, emailed, or only shown as a UI flow?
-3. Is there a mobile design, or are responsive layouts at my discretion?
-4. Where should "Apply now" point: an external application URL or the lead form?
+1. Should the log be one `data-track.log` file or one file per day?
+2. Should the lead form send an email, or is saving it enough?
+3. Is there a mobile design?
+4. Should "Apply Now" open the popup or go to another page?
 
-## 7. Risks and what I would cut first
+## 8. Risks
 
-- **Pixel-matching the Figma Home page** is the largest unknown and could take longer than planned. I will build the Programs module requirements first and time-box the visual polish.
-- **Interactivity API in a classic theme** (script modules + server-side directive processing) may need debugging time.
-- **Rewrite collisions** between term URLs and single URLs need careful testing.
-- **Cut first if time is short:** bonus items (JSON-LD, tests, caching, log cleanup cron), then drag-and-drop reorder (up/down buttons stay), then non-essential Home page animations.
+- Making the Home page match Figma exactly can take more time.
+- Custom URLs need careful testing so that no page gives a 404.
+- If time is short, I will skip these first:
+  1. the bonus items
+  2. drag-and-drop in the repeater (I will keep the up/down buttons)
+  3. small animations
 
-## 8. AI disclosure
+## 9. Tools used
 
-AI assistance: **Claude Code (Anthropic, Claude Opus 5.5)**, used for planning and code generation. Every change is reviewed by me. The prompts are shared in a separate document as requested.
+I used Claude Code (AI assistant) for help with planning and code. I checked and tested everything myself. The prompts are shared in a separate document, as the task asks.
