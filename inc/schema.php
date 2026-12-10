@@ -148,7 +148,7 @@ function university_print_program_schema() {
 		),
 	);
 
-	// JSON_HEX_TAG turns < and > into < / >, so the JSON cannot close the script tag.
+	// JSON_HEX_TAG escapes < and > as \u003C and \u003E, so the JSON cannot close the script tag.
 	wp_print_inline_script_tag(
 		wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ),
 		array( 'type' => 'application/ld+json' )

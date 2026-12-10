@@ -7,8 +7,6 @@
  * does not block or delay the click and survives page navigation.
  */
 ( function () {
-	'use strict';
-
 	const config = window.universityTracking;
 
 	if ( ! config || ! config.endpoint ) {
