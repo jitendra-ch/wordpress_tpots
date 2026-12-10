@@ -664,8 +664,103 @@ address {
 	text-align: center;
 }
 
+.filter-bar__list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 32px;
+	padding: 0;
+	list-style: none;
+}
+
+.filter-bar__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 24px;
+	border: 2px solid var(--color-line);
+	border-radius: 22px;
+	font-size: 17px;
+	font-weight: 600;
+	color: var(--color-navy-700);
+	text-decoration: none;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-bar__link:hover {
+	background: var(--color-grey-100);
+}
+
+.filter-bar__link.is-active,
+.filter-bar__link[aria-current="page"] {
+	border-color: var(--color-navy-700);
+	color: var(--color-yellow);
+	background: var(--color-navy-700);
+}
+
+.listing__results {
+	position: relative;
+	min-height: 240px;
+}
+
+.listing__results .program-grid {
+	transition: opacity 0.2s ease;
+}
+
+.listing__results.is-loading .program-grid {
+	opacity: 0.35;
+	pointer-events: none;
+}
+
+.listing__status {
+	position: absolute;
+	top: 48px;
+	left: 50%;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 22px;
+	border-radius: 22px;
+	font-weight: 600;
+	color: var(--color-white);
+	background: var(--color-navy-700);
+	transform: translateX(-50%);
+}
+
+.listing__status[hidden],
+.listing__empty[hidden],
+.listing__error[hidden] {
+	display: none;
+}
+
+.spinner {
+	width: 18px;
+	height: 18px;
+	border: 3px solid rgba(255, 255, 255, 0.3);
+	border-top-color: var(--color-yellow);
+	border-radius: 50%;
+	animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.listing__error {
+	margin-top: 40px;
+	text-align: center;
+}
+
+.listing__error a {
+	font-weight: 600;
+}
+
 .listing__group {
-	margin-top: 56px;
+	margin-top: 48px;
 }
 
 .listing__group + .listing__group {
@@ -677,7 +772,10 @@ address {
 }
 
 .listing__empty {
-	margin-top: 40px;
+	margin-top: 48px;
+	padding: 40px 24px;
+	border: 2px dashed var(--color-grey-100);
+	border-radius: var(--radius);
 	text-align: center;
 }
 
