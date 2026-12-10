@@ -28,13 +28,14 @@ $university_data = $args['data'];
 		<div class="container">
 			<nav class="breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'university-programs' ); ?>">
 				<ol>
-					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'university-programs' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" <?php echo program_track_attr( 'link', 'breadcrumb-home', 'programme-listing', 'componentBreadcrumb' ); ?>><?php esc_html_e( 'Home', 'university-programs' ); ?></a></li>
 					<li>
 						<a
 							href="<?php echo esc_url( get_post_type_archive_link( 'program' ) ); ?>"
 							data-wp-bind--aria-current="state.programmesCrumbCurrent"
 							data-wp-context='{"filter":{"type":""}}'
 							data-wp-on--click="actions.selectFilter"
+							<?php echo program_track_attr( 'link', 'breadcrumb-programmes', 'programme-listing', 'componentBreadcrumb' ); ?>
 						><?php esc_html_e( 'Programmes', 'university-programs' ); ?></a>
 					</li>
 					<li data-wp-bind--hidden="!state.typeName">

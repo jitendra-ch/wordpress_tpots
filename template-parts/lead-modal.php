@@ -15,7 +15,7 @@ $university_privacy   = get_privacy_policy_url();
 <dialog id="enquire" class="lead-modal" aria-labelledby="lead-modal-title" data-lead-modal>
 	<div class="lead-modal__header">
 		<h2 id="lead-modal-title" class="lead-modal__title"><?php esc_html_e( 'Register your interest', 'university-programs' ); ?></h2>
-		<button class="lead-modal__close" type="button" data-lead-close>
+		<button class="lead-modal__close" type="button" data-lead-close <?php echo program_track_attr( 'button', 'close-enquiry-form', 'lead-form', 'componentButton' ); ?>>
 			<?php university_icon( 'close' ); ?>
 			<span class="screen-reader-text"><?php esc_html_e( 'Close', 'university-programs' ); ?></span>
 		</button>
@@ -131,7 +131,7 @@ $university_privacy   = get_privacy_policy_url();
 					<a href="<?php echo esc_url( $university_privacy ); ?>"><?php esc_html_e( 'Privacy Policy', 'university-programs' ); ?></a>
 				<?php endif; ?>
 			</p>
-			<button class="lead-form__submit" type="submit" data-lead-submit><?php esc_html_e( 'Submit', 'university-programs' ); ?></button>
+			<button class="lead-form__submit" type="submit" data-lead-submit <?php echo program_track_attr( 'button', 'submit-enquiry-form', 'lead-form', 'componentButton' ); ?>><?php esc_html_e( 'Submit', 'university-programs' ); ?></button>
 		</div>
 	</form>
 </dialog>

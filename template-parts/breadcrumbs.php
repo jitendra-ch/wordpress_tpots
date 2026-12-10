@@ -7,7 +7,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$university_crumbs = university_get_breadcrumbs();
+$university_crumbs  = university_get_breadcrumbs();
+$university_section = isset( $args['track_section'] ) ? $args['track_section'] : 'page-header';
 
 if ( count( $university_crumbs ) < 2 ) {
 	return;
@@ -18,7 +19,7 @@ if ( count( $university_crumbs ) < 2 ) {
 		<?php foreach ( $university_crumbs as $university_crumb ) : ?>
 			<li>
 				<?php if ( $university_crumb['url'] ) : ?>
-					<a href="<?php echo esc_url( $university_crumb['url'] ); ?>"><?php echo esc_html( $university_crumb['label'] ); ?></a>
+					<a href="<?php echo esc_url( $university_crumb['url'] ); ?>" <?php echo program_track_attr( 'link', 'breadcrumb-' . $university_crumb['label'], $university_section, 'componentBreadcrumb' ); ?>><?php echo esc_html( $university_crumb['label'] ); ?></a>
 				<?php else : ?>
 					<span aria-current="page"><?php echo esc_html( $university_crumb['label'] ); ?></span>
 				<?php endif; ?>

@@ -34,6 +34,7 @@ foreach ( university_get_program_types() as $university_term ) {
 					href="<?php echo esc_url( $university_filter['url'] ); ?>"
 					data-wp-context="<?php echo esc_attr( wp_json_encode( array( 'filter' => array( 'type' => $university_filter['type'] ) ) ) ); ?>"
 					data-wp-on--click="actions.selectFilter"
+					<?php echo program_track_attr( 'link', 'filter-' . ( $university_filter['type'] ? $university_filter['type'] : 'all' ), 'programme-listing', 'componentFilter' ); ?>
 					data-wp-bind--aria-current="state.filterCurrent"
 					data-wp-class--is-active="state.isFilterActive"
 				><?php echo esc_html( $university_filter['label'] ); ?></a>

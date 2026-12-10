@@ -25,13 +25,13 @@ defined( 'ABSPATH' ) || exit;
 			<?php if ( has_custom_logo() ) : ?>
 				<?php the_custom_logo(); ?>
 			<?php else : ?>
-				<a class="custom-logo-link" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+				<a class="custom-logo-link" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" <?php echo program_track_attr( 'link', 'logo', 'site-header', 'componentLink' ); ?>>
 					<img class="custom-logo" src="<?php echo esc_url( UNIVERSITY_URI . '/assets/images/logo.png' ); ?>" width="177" height="74" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
 				</a>
 			<?php endif; ?>
 		</div>
 
-		<button class="site-header__toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
+		<button class="site-header__toggle" type="button" aria-controls="site-navigation" aria-expanded="false" <?php echo program_track_attr( 'button', 'toggle-menu', 'site-header', 'componentButton' ); ?>>
 			<?php university_icon( 'menu', 'icon-open' ); ?>
 			<?php university_icon( 'close', 'icon-close' ); ?>
 			<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'university-programs' ); ?></span>
@@ -50,11 +50,11 @@ defined( 'ABSPATH' ) || exit;
 			);
 			?>
 			<?php if ( university_option( 'apply_url' ) ) : ?>
-				<a class="button button--yellow site-nav__apply" href="<?php echo esc_url( university_option( 'apply_url' ) ); ?>">
+				<a class="button button--yellow site-nav__apply" href="<?php echo esc_url( university_option( 'apply_url' ) ); ?>" <?php echo program_track_attr( 'link', 'apply-now', 'site-header', 'componentLink' ); ?>>
 					<?php echo esc_html( university_option( 'apply_label' ) ); ?>
 				</a>
 			<?php else : ?>
-				<a class="button button--yellow site-nav__apply" href="#enquire" data-enquiry-open>
+				<a class="button button--yellow site-nav__apply" href="#enquire" data-enquiry-open <?php echo program_track_attr( 'link', 'apply-now', 'site-header', 'componentLink' ); ?>>
 					<?php echo esc_html( university_option( 'apply_label' ) ); ?>
 				</a>
 			<?php endif; ?>
@@ -64,7 +64,7 @@ defined( 'ABSPATH' ) || exit;
 	<?php if ( university_option( 'parent_site_url' ) ) : ?>
 		<div class="site-header__sub">
 			<div class="container">
-				<a class="site-header__parent" href="<?php echo esc_url( university_option( 'parent_site_url' ) ); ?>">
+				<a class="site-header__parent" href="<?php echo esc_url( university_option( 'parent_site_url' ) ); ?>" <?php echo program_track_attr( 'link', 'parent-site', 'site-header', 'componentLink' ); ?>>
 					<?php echo esc_html( university_option( 'parent_site_label' ) ); ?>
 				</a>
 			</div>
